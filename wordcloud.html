@@ -1166,8 +1166,8 @@
         color: (word) => colorForWord(word),
         // 不關掉 shuffle 的話，每次同步整片字都會跳位置
         shuffle: false,
-        rotateRatio: 0.3,
-        rotationSteps: 2,
+        // 全部橫排：旋轉的字在投影上不好讀
+        rotateRatio: 0,
         backgroundColor: 'transparent',
         // 放低一點，shrinkToFit 才有階梯可以往下踩（每階權重乘 3/4）
         minSize: 5 * dpr,
