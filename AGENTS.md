@@ -29,7 +29,7 @@
 - 2026-08-30：兩個技能各自設計專屬 Logo（`draw` 生成後後製），同一張圖同時作為頁首標誌與瀏覽器分頁圖標，以 base64 內嵌；`teach-math-web` 的文字雲頁一併套用
 - 2026-09-07：文字雲算圖修正——「1 次」的詞不再固定 12px、修掉多乘一次的 dpr、`gridSize` 改成跟著最小字級走、開啟 `shrinkToFit`；畫布塞滿時不再默默丟掉排在後面的詞。技能模板、示範頁與 `teach-math-web` 的文字雲頁三份同步
 
-## 目標與路線圖
+## 待辦
 - [x] 階段一：建立線上文字雲核心 HTML/CSS/JS 功能與視覺美化
 - [x] 階段二：串接 Firebase Firestore 即時同步與權限安全規則
 - [x] 階段三：新增刪除單一字詞、不雅字詞敏感詞過濾功能
@@ -61,14 +61,6 @@
 - `.github/workflows/deploy.yml`：GitHub Actions 部署腳本
 - `AGENTS.md`：專案藍圖（本檔）
 - `handoff.md`：交接檔（每次收工必更新）
-
-## 同步層級（本專案初始化至第 3 層級）
-
-| 層級 | 平台 | 位置 | 讀取時機 |
-|------|------|------|---------|
-| L1 | 本地（GDrive） | `AGENTS.md`＋`handoff.md` | 每個 session |
-| L2 | GitHub | changyiwu/slides-audience | 指定時 |
-| L3 | Obsidian | slides-audience/專案工作流程.md | 有需要時 |
 
 ## 三個檔案的職責（依「時效性」分家，不是依「詳細程度」）
 
@@ -108,6 +100,8 @@
 - **技能安裝是逐台的，四個全域技能目錄不會跨機同步。**「已安裝」永遠要問「哪一台」——唯一真相是 `我的雲端硬碟/agents/.skill-install/<電腦名>.json`，而那份清單只有該台自己跑 `/skill-sync` 時才更新。在 handoff 或筆記寫「已同步到四家」時**務必標明電腦名**，否則下一台會以為自己也有（實測：階段十四在 `PC-YI-SL` 完成，`NB-YI` 隔天才發現根本沒裝）
 
 ## 工作約定
+
+- 同步：GitHub `changyiwu/slides-audience`（公開）；Obsidian 筆記 `slides-audience/專案工作流程.md`。
 - 任何 Agent、任何電腦：**開工先讀 `handoff.md`，收工必更新 `handoff.md`**
 - 修改共用檔案前先讀最新內容，避免覆蓋其他 Agent 的變更
 - 所有回應與文件使用繁體中文；涉及檔案操作時回報完整產出位置
