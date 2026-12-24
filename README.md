@@ -4,7 +4,7 @@
 
 | 技能 | 產出 | 資料位置 |
 |------|------|---------|
-| `audience-wordcloud` | 即時文字雲頁（自動斷詞、詞頻、排行榜、管理員清空） | `clouds/<cloudId>/words/` |
+| `audience-wordcloud` | 即時文字雲頁（自動斷詞、詞頻、排行榜、管理者登入後可刪字詞） | `clouds/<cloudId>/words/` |
 | `audience-poll` | 即時投票頁（圓餅／長條／折線／雷達圖表） | `polls/<pollId>/votes/` |
 
 兩者共用同一個 Firebase 專案與同一份 `firestore.rules`，各走各的路徑，互不干擾；**每產生一份頁面就給一個 id，新增時不必改規則、不必重新部署**。
@@ -13,8 +13,6 @@
 
 - <https://changyiwu.github.io/slides-audience/wordcloud.html>
 - <https://changyiwu.github.io/slides-audience/poll.html>
-
-> 2026-08-05 起，原本的 Cloudify 文字雲正式站（`index.html`／`app.js`）已刪除——`audience-wordcloud` 技能能開無限份彼此隔離的文字雲，單一固定站沒有存在必要。
 
 ## ✨ 產出頁面的特色
 
@@ -87,7 +85,7 @@ Firebase API key 設了 referrer 限制，**本機一定連不到 Firebase**
 
 ### 4. 管理密碼設定
 
-「一鍵刪除全部」與「一鍵重置投票」需要管理密碼。安全規則只比對 SHA-256 雜湊，
+頁面右上角的「管理者登入」需要管理密碼，登入後才會出現刪除字詞與重置票數的按鈕。安全規則只比對 SHA-256 雜湊，
 Firestore 內不儲存明文，前端也只送出雜湊。
 
 ```bash
@@ -104,7 +102,7 @@ Firebase Console → Firestore Database → `config` → `admin`：
 明文密碼請存進密碼管理器，**不要 commit 進 repo**。
 
 > 為什麼要用長隨機密碼：安全規則沒有速率限制，任何人都能匿名登入後反覆嘗試
-> 刪除操作來試密碼。密碼長度就是這道防線的強度，短密碼會被腳本在數分鐘內試出來。
+> 登入來試密碼。密碼長度就是這道防線的強度，短密碼會被腳本在數分鐘內試出來。
 > 要根治需要把權限判定移到 Cloud Functions（需啟用 Blaze 方案）。
 
 ### 5. App Check（reCAPTCHA v3）
@@ -115,9 +113,9 @@ Firebase Console → Firestore Database → `config` → `admin`：
 App Check 只在 `APP_CHECK_HOSTS` 列出的網域啟用（目前為 `changyiwu.github.io`）。
 本機以 `file://` 或 localhost 開啟時會自動跳過初始化，開發不受影響。
 
-⚠️ 換網域時要同時更新三個地方，否則線上會拿不到 token：
+⚠️ 換網域時要同時更新四個地方，否則線上會拿不到 token：
 技能模板（與已產生的頁面）裡的 `APP_CHECK_HOSTS`、reCAPTCHA 主控台的網域清單、
-Firebase Console 的 App Check 設定。
+Firebase Console 的 App Check 設定、Firebase API key 的 referrer 限制。
 
 開啟強制執行（Enforcement）前，請先在 Console 觀察 App Check 指標，確認已驗證
 請求佔絕大多數，否則會立刻讓所有使用者無法讀寫。
@@ -143,18 +141,20 @@ slides-audience/
 │   ├── audience-wordcloud/    # 技能：產生獨立的即時文字雲頁
 │   │   ├── SKILL.md
 │   │   ├── assets/audience-wordcloud.html      # 單檔模板
+│   │   ├── assets/logo.png                     # 標誌母檔
 │   │   └── references/firestore-setup.md
 │   └── audience-poll/          # 技能：產生獨立的即時投票頁（含統計圖表）
 │       ├── SKILL.md
 │       ├── assets/audience-poll.html            # 單檔模板
+│       ├── assets/logo.png                      # 標誌母檔
 │       └── references/firestore-setup.md
 ├── tools/
 │   └── set-admin-password.mjs  # 產生管理密碼與 SHA-256 雜湊
+├── .firebaserc             # Firebase 專案別名
 ├── firebase.json           # Firebase 專案設定檔
 ├── firestore.rules         # Firestore 安全規則（clouds／polls 兩條路徑的正本）
 ├── .gitignore              # Git 忽略清單
-├── AGENTS.md               # 專案藍圖（跨 Agent 開發規範）
-└── handoff.md              # 交接檔
+└── AGENTS.md               # 專案藍圖（跨 Agent 開發規範）
 ```
 
 ## 🔒 授權條款
