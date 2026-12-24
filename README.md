@@ -153,12 +153,11 @@ slides-audience/
 ├── .firebaserc             # Firebase 專案別名
 ├── firebase.json           # Firebase 專案設定檔
 ├── firestore.rules         # Firestore 安全規則（clouds／polls 兩條路徑的正本）
+├── LICENSE                 # MIT 授權條款
 ├── .gitignore              # Git 忽略清單
 └── AGENTS.md               # 專案藍圖（跨 Agent 開發規範）
 ```
 
 ## 🔒 授權條款
 
-本專案採用 MIT 授權條款。詳細資訊請參閱專案授權聲明。
-
-
+本專案採用 MIT 授權條款，全文見 [LICENSE](LICENSE)。
