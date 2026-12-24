@@ -26,7 +26,7 @@ description: |
 
 | 項目 | 怎麼確認 | 沒到位的處理 |
 |------|---------|-------------|
-| 安全規則已含 `match /clouds/{cloudId}/words/{word}` | 讀 `slides-audience/firestore.rules` 或 Firebase Console → Firestore → 規則 | 見 `references/firestore-setup.md`，補上並部署 |
+| 安全規則已含 `match /clouds/{cloudId}/words/{word}` | Firebase Console → Firestore → 規則（手邊有來源專案 `slides-audience` 的話，讀它的 `firestore.rules`） | 見 `references/firestore-setup.md`，補上並部署 |
 | 安全規則的 `/admin_auth/` 寫入條件已含 `== get(config/admin).data.passwordHash` | 同上 | 沒有這一段，**管理者登入會一律成功**（連錯的密碼也是），只是登入後每個刪除動作都失敗。見 `references/firestore-setup.md` |
 | Firebase 專案已啟用匿名登入 | Console → Authentication → Sign-in method → Anonymous | 開啟它 |
 | 部署網域已註冊在 reCAPTCHA／App Check／API key referrer | 部署到 `changyiwu.github.io` 就已經涵蓋，不必再設 | 換新網域見 `references/firestore-setup.md` 的「換網域要改四處」 |

@@ -1,6 +1,6 @@
 # Firestore 設定與安全規則（audience-wordcloud）
 
-本檔是「資料庫這一側」的唯一參考。頁面產生流程見 `../SKILL.md`。
+本檔是「資料庫這一側」的唯一參考。頁面產生流程見 `../SKILL.md`。文中的 `slides-audience` 是本技能的來源專案（<https://github.com/changyiwu/slides-audience>），`firestore.rules` 正本與 `tools/set-admin-password.mjs` 都在那裡。
 
 ## 共用的 Firebase 專案
 
